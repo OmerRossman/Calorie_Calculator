@@ -1,0 +1,107 @@
+<h2>Personal Information</h2>
+
+<form #formRef="ngForm">
+  <div class="form-group">
+    <label>Name:</label>
+    <input type="text" [(ngModel)]="name" name="name" placeholder="Enter name here" 
+    #nameRef="ngModel" required [class.invalid]="nameRef.invalid && nameRef.touched">
+    <div *ngIf="nameRef.invalid && nameRef.touched">
+      <small class="error">Name is required</small>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Gender:</label>
+    <select 
+    [(ngModel)]="gender" 
+    name="gender"
+    required
+    #genderRef = "ngModel"
+    [class.invalid]="genderRef.invalid && (genderRef.touched || genderRef.dirty)">
+      <option value="" disabled selected>Select gender</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+
+    <div *ngIf="genderRef.invalid && (genderRef.touched || genderRef.dirty)">
+      <small class="error">Gender is required</small>
+    </div>
+
+
+  </div>
+
+  <div class="form-group">
+    <label>
+    Weight ({{ isMetric ? 'kg' : 'lbs' }}):
+    </label>
+    <input 
+    type="number" 
+    [(ngModel)]="weight" 
+    name="weight" 
+    placeholder="Enter weight here"
+    #weightRef="ngModel" 
+    required 
+    [class.invalid]="weightRef.invalid && weightRef.touched">
+    <div *ngIf="weightRef.invalid && weightRef.touched">
+      <small class="error">Weight is required</small>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>
+    Height ({{ isMetric ? 'cm' : 'inches' }}):
+    </label>
+    <input type="number" 
+    [(ngModel)]="height" 
+    name="height" 
+    placeholder="Enter height here"
+    #heightRef="ngModel" 
+    required 
+    [class.invalid]="heightRef.invalid && heightRef.touched">
+    
+    <div *ngIf="heightRef.invalid && heightRef.touched">
+      <small class="error">Height is required</small>
+    </div>
+    
+  </div>
+
+  <div class="form-group">
+    <label>Activity:</label>
+
+    <select 
+      [(ngModel)]="activity" 
+      name="activity"
+      required
+      #activityRef="ngModel"
+      [class.invalid]="activityRef.invalid && (activityRef.touched || activityRef.dirty)">
+
+      <option value="" disabled>Select activity</option>
+      <option value="none">I don't</option>
+      <option value="light">Once or twice a week</option>
+      <option value="medium">Every other day</option>
+      <option value="high">Every day</option>
+    </select>
+
+    <div *ngIf="activityRef.invalid && (activityRef.touched || activityRef.dirty)">
+      <small class="error">Activity is required</small>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Age:</label>
+
+    <input 
+      type="number" 
+      [(ngModel)]="age" 
+      name="age" 
+      placeholder="Enter age here"
+      required
+      #ageRef="ngModel"
+      [class.invalid]="ageRef.invalid && ageRef.touched">
+
+    <div *ngIf="ageRef.invalid && ageRef.touched">
+      <small class="error">Age is required</small>
+    </div>
+  </div>
+
+</form>
