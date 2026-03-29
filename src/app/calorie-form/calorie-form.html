@@ -1,0 +1,49 @@
+<div class="container">
+    <div class="header">
+    <h1>Calorie Calculator</h1>
+
+    <p class="sub-header">
+        Please enter the following fields to help us calculate your average daily calorie intake.
+    </p>
+
+    <div class="unit-toggle">
+        <div class="unit-toggle">
+
+        <span [class.active]="isMetric">Metric</span>
+
+        <label class="switch">
+            <input 
+            type="checkbox" 
+            [checked]="!isMetric"
+            (change)="toggleUnit()">
+            <span class="slider"></span>
+        </label>
+
+        <span [class.active]="!isMetric">Imperial</span>
+
+        </div>
+    </div>
+
+    </div>
+
+    <app-personal-info-form [isMetric]="isMetric"></app-personal-info-form>
+
+    <app-goals-form [isMetric]="isMetric"></app-goals-form>
+
+
+
+    <div class="footer-buttons">
+
+    <button type="button" (click)="resetForm()">
+        Reset
+    </button>
+
+    <button 
+    type="button" 
+    (click)="submitForm()"
+    [disabled]="!isFormValid()">
+    Submit
+    </button>
+
+    </div>
+</div>

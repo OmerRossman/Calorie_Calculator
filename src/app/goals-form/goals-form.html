@@ -1,0 +1,66 @@
+<h2>Personal Goals</h2>
+
+<form #formRef="ngForm">
+
+  <div class="form-group">
+      <label>Goal Type:</label>
+      <select [(ngModel)]="goalType" name="goalType">
+      <option value="weekly">Weight per week</option>
+      <option value="target">Target weight by date</option>
+      </select>
+  </div>
+
+  <!-- Option 1 -->
+  <div class="form-group" *ngIf="goalType === 'weekly'">
+    <label>
+    Weight per week ({{ isMetric ? 'kg' : 'lbs' }}):
+    </label>
+
+    <input 
+      type="number" 
+      [(ngModel)]="weightPerWeek" 
+      name="weightPerWeek" 
+      placeholder="Negative to lose, positive to gain"
+      required
+      #weeklyRef="ngModel"
+      [class.invalid]="weeklyRef.invalid && weeklyRef.touched">
+
+    <div *ngIf="weeklyRef.invalid && weeklyRef.touched">
+      <small class="error">Weekly weight change is required</small>
+    </div>
+  </div>
+
+  <div class="form-group" *ngIf="goalType === 'target'">
+    <label>
+    Target weight ({{ isMetric ? 'kg' : 'lbs' }}):
+    </label>
+
+    <input 
+      type="number" 
+      [(ngModel)]="targetWeight" 
+      name="targetWeight" 
+      placeholder="Enter target weight here"
+      required
+      #targetWeightRef="ngModel"
+      [class.invalid]="targetWeightRef.invalid && targetWeightRef.touched">
+
+    <div *ngIf="targetWeightRef.invalid && targetWeightRef.touched">
+      <small class="error">Target weight is required</small>
+    </div>
+
+    <label>Target date:</label>
+
+    <input 
+      type="date" 
+      [(ngModel)]="targetDate" 
+      name="targetDate"
+      required
+      #targetDateRef="ngModel"
+      [class.invalid]="targetDateRef.invalid && targetDateRef.touched">
+
+    <div *ngIf="targetDateRef.invalid && targetDateRef.touched">
+      <small class="error">Target date is required</small>
+    </div>
+  </div>
+
+</form>
